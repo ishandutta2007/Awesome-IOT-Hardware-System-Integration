@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0f1c" />
+      <stop offset="50%" stop-color="#111b33" />
+      <stop offset="100%" stop-color="#0b132b" />
+    </linearGradient>
+    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f5d4" stop-opacity="0.1" />
+      <stop offset="50%" stop-color="#00bbf9" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#9b5de5" stop-opacity="0.1" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="300" rx="16" fill="url(#bgGrad)" />
+
+  <!-- Subtle Circuit Grid -->
+  <g stroke="#1e2d4d" stroke-width="1" opacity="0.45">
+    <path d="M0 60 H1200 M0 120 H1200 M0 180 H1200 M0 240 H1200" />
+    <path d="M150 0 V300 M300 0 V300 M450 0 V300 M600 0 V300 M750 0 V300 M900 0 V300 M1050 0 V300" />
+  </g>
+
+  <!-- Animated Telemetry Paths (Background Layer) -->
+  <g fill="none" stroke="url(#lineGrad)" stroke-width="2">
+    <path id="path1" d="M 40 240 Q 250 180 480 230 T 950 190 T 1160 220" />
+    <path id="path2" d="M 40 70 Q 300 120 550 60 T 1000 100 T 1160 65" />
+  </g>
+
+  <!-- Animated Data Packets -->
+  <circle r="4" fill="#00f5d4" filter="url(#glow)">
+    <animateMotion dur="5s" repeatCount="indefinite" path="M 40 240 Q 250 180 480 230 T 950 190 T 1160 220" />
+  </circle>
+  <circle r="4" fill="#00bbf9" filter="url(#glow)">
+    <animateMotion dur="6.5s" repeatCount="indefinite" path="M 40 70 Q 300 120 550 60 T 1000 100 T 1160 65" />
+  </circle>
+
+  <!-- Pulsing Edge Nodes -->
+  <g fill="#00f5d4" opacity="0.7">
+    <circle cx="110" cy="150" r="6">
+      <animate attributeName="r" values="5;9;5" dur="3s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0.9;0.3;0.9" dur="3s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="1090" cy="150" r="6" fill="#9b5de5">
+      <animate attributeName="r" values="5;9;5" dur="3.5s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0.9;0.3;0.9" dur="3.5s" repeatCount="indefinite" />
+    </circle>
+  </g>
+
+  <!-- Foreground Title & Subtitle (Always on top, never obscured) -->
+  <g font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" text-anchor="middle">
+    <text x="600" y="135" font-size="38" font-weight="800" fill="#ffffff" letter-spacing="1">
+      Awesome IoT &amp; Hardware System Integration
+    </text>
+    <text x="600" y="178" font-size="18" font-weight="400" fill="#94a3b8">
+      Edge-to-Cloud Protocols • Industrial Gateways • Embedded RTOS • Hardware Telemetry
+    </text>
+  </g>
+</svg>
